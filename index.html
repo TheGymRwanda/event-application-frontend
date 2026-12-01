@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Event Manager</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Event Manager</h1>
+        </header>
+
+        <main>
+            <!-- Section 1: Form to create a new event -->
+            <section class="card">
+                <h2>Create an event</h2>
+
+                <form id="create-event-form">
+                    <label for="event-name">Name</label>
+                    <input type="text" id="event-name" required />
+
+                    <label for="event-description">Description</label>
+                    <textarea
+                        id="event-description"
+                        rows="3"
+                        required
+                    ></textarea>
+
+                    <label for="event-date">Date and time</label>
+                    <input type="datetime-local" id="event-date" required />
+
+                    <button type="submit">Create event</button>
+                </form>
+            </section>
+
+            <!-- Section 2: List of all events -->
+            <section>
+                <h2>All events</h2>
+
+                <!-- Messages (success or error) are shown here -->
+                <p id="message"></p>
+
+                <!-- The events are added here by app.js -->
+                <ul id="event-list"></ul>
+            </section>
+        </main>
+
+        <script src="app.js"></script>
+    </body>
+</html>
