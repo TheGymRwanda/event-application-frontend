@@ -1,7 +1,7 @@
 # Event App
 
 A small event manager written in plain HTML, CSS and JavaScript.
-You can **create** an event, **subscribe** to an event and **delete** an event.
+You can **create** an event and **delete** an event.
 
 ## Files
 
@@ -16,8 +16,7 @@ You can **create** an event, **subscribe** to an event and **delete** an event.
 
 1. When the page opens, `app.js` calls `GET /api/events` and shows the events.
 2. Filling the form calls `POST /api/events`, then reloads the list.
-3. The **Subscribe** button calls `POST /api/events/:id/subscriptions` with an email.
-4. The **Delete event** button calls `DELETE /api/events/:id`, then reloads the list.
+3. The **Delete event** button calls `DELETE /api/events/:id`, then reloads the list.
 
 ## Running it
 

@@ -43,18 +43,6 @@ async function deleteEvent(eventId) {
   }
 }
 
-async function subscribeToEvent(eventId, email) {
-  const response = await fetch(`${API_URL}/events/${eventId}/subscriptions`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email }),
-  });
-
-  if (!response.ok) {
-    throw new Error("Could not subscribe to the event.");
-  }
-}
-
 // =====================================================
 // Displaying things on the page
 // =====================================================
@@ -81,37 +69,16 @@ function createEventElement(event) {
   const title = document.createElement("h3");
   title.textContent = event.name;
 
+  const id = document.createElement("p");
+  id.className = "event-id";
+  id.textContent = `ID: ${event.id}`;
+
   const date = document.createElement("p");
   date.className = "event-date";
   date.textContent = formatDate(event.dateTime);
 
   const description = document.createElement("p");
   description.textContent = event.description;
-
-  const subscribeForm = document.createElement("form");
-  subscribeForm.className = "subscribe-form";
-
-  const emailInput = document.createElement("input");
-  emailInput.type = "email";
-  emailInput.placeholder = "Your email";
-  emailInput.required = true;
-
-  const subscribeButton = document.createElement("button");
-  subscribeButton.type = "submit";
-  subscribeButton.textContent = "Subscribe";
-
-  subscribeForm.append(emailInput, subscribeButton);
-
-  subscribeForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    try {
-      await subscribeToEvent(event.id, emailInput.value);
-      showMessage(`You are subscribed to "${event.name}".`, "success");
-      emailInput.value = "";
-    } catch (error) {
-      showMessage(error.message, "error");
-    }
-  });
 
   const deleteButton = document.createElement("button");
   deleteButton.className = "delete-button";
@@ -134,7 +101,7 @@ function createEventElement(event) {
   actions.className = "event-actions";
   actions.append(deleteButton);
 
-  item.append(title, date, description, subscribeForm, actions);
+  item.append(title, id, date, description, actions);
   return item;
 }
 

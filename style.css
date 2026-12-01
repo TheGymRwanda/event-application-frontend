@@ -77,18 +77,10 @@ button:hover {
     padding: 0;
 }
 
+.event-id,
 .event-date {
     color: #666;
     font-size: 0.9rem;
-}
-
-.subscribe-form {
-    flex-direction: row;
-    margin-top: 12px;
-}
-
-.subscribe-form input {
-    flex: 1;
 }
 
 .event-actions {
