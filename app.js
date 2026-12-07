@@ -3,7 +3,7 @@
 // =====================================================
 
 // The address of the backend. Change it if your backend runs somewhere else.
-const API_URL = "http://localhost:3000/api";
+const API_URL = "https://fictional-garbanzo-beta.vercel.app/api";
 
 // =====================================================
 // Talking to the backend (one function per endpoint)
