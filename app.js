@@ -49,7 +49,7 @@ async function deleteEvent(eventId) {
 
 const eventList = document.getElementById("event-list");
 const message = document.getElementById("message");
-const eventCount = document.getElementById("event-count");
+const eventsTitle = document.getElementById("events-title");
 
 // Shows a message to the user. type is "success" or "error".
 function showMessage(text, type) {
@@ -110,7 +110,7 @@ async function loadEvents() {
   try {
     const events = await getEvents();
 
-    eventCount.textContent = `Number of events: ${events.length}`;
+    eventsTitle.textContent = `All events (${events.length})`;
     eventList.innerHTML = "";
 
     if (events.length === 0) {
