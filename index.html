@@ -30,7 +30,7 @@
                     <label for="event-date">Date and time</label>
                     <input type="datetime-local" id="event-date" required />
 
-                    <button type="submit">Create event</button>
+                    <button type="submit">Add event</button>
                 </form>
             </section>
 
@@ -40,6 +40,9 @@
 
                 <!-- Messages (success or error) are shown here -->
                 <p id="message"></p>
+
+                <!-- The number of events is shown here by app.js -->
+                <p id="event-count"></p>
 
                 <!-- The events are added here by app.js -->
                 <ul id="event-list"></ul>
