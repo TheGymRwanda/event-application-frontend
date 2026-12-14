@@ -89,6 +89,16 @@ button:hover {
 
 /* ---------- Messages ---------- */
 
+.past {
+    opacity: 0.55;
+    background-color: #e4e4e4;
+}
+
+.past-label {
+    color: #666;
+    font-weight: bold;
+}
+
 .success {
     color: green;
 }
